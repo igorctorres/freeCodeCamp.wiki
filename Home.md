@@ -16,6 +16,7 @@ Free Code Camp provide certifications in responsive web design, JavaScript Algor
 TypeScript, JavaScript, CSS, Docker.
 Is the project in a development phase or a maintenance/evolution phase?
 It’s in a development phase with 154 open issues and 54 pull requests. 
-##Fallback Repositories:
-[Altair](https://github.com/altair-graphql/altair)
-[Fastify](https://github.com/fastify/fastify)
+
+## Fallback Repositories:
+- [Altair](https://github.com/altair-graphql/altair)
+- [Fastify](https://github.com/fastify/fastify)
