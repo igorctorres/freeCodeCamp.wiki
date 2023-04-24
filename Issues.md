@@ -1,5 +1,5 @@
 # Issue #1
-[chore(cypress): TS Migration: projects.ts, show-cert-from-superblock.ts and challenges.ts](https://github.com/freeCodeCamp/freeCodeCamp/pull/49635)
+[TypeScript Migrate Cypress Tests](https://github.com/freeCodeCamp/freeCodeCamp/pull/46734)
 
 ## Description
 The issue describes the need to migrate several end-to-end test from Javascript to TypeScript. This will require to change the source code of the tests to use types and also address any issues raised by the compiler and linter. It also makes necessary to change configuration files that expected those tests to be JavaScript files instead of TypeScript.
@@ -28,14 +28,61 @@ The file `projects.ts` required the creation of multiple TypeScript interfaces t
 The commits can be seen here: https://github.com/pmelin/freeCodeCamp/commits/chore/cypress_ts_migration
 
 ## Submit fix
-Link to Pull Request: https://github.com/freeCodeCamp/freeCodeCamp/pull/49635
+Link to Pull Request: [chore(cypress): TS Migration: projects.ts, show-cert-from-superblock.ts and challenges.ts](https://github.com/freeCodeCamp/freeCodeCamp/pull/49635)
 
 
 # Issue #2
 [fix(client): warn user on failed submission for backend project](https://github.com/freeCodeCamp/freeCodeCamp/pull/49991)
 
+## Description
+When users finish learning a module they are always redirected to the next challenge, even if the API returns an error.
+
+## Requirements
+When the API returns an error, the application should display an alert informing the error instead of redirecting to the next challenge.
+
+## Source code files
+Main file: `client/src/templates/Challenges/redux/completion-epic.js`
+Related files:
+- `client/src/components/Flash/redux`
+- `client/src/utils/standard-error-message`
+
+## Source code fix
+Change: https://github.com/freeCodeCamp/freeCodeCamp/pull/49991/files
+The original code already handles API errors but only acts when there's no error.
+The fix uses `createFlashMessage` to display the alert.
+
+```
+      return submitter(type, state).pipe(
+        concat(of(setIsAdvancing(isNextChallengeInSameSuperBlock))),
+        mergeMap(x =>
+          canAllowDonationRequest(state, x)
+            ? of(x, allowBlockDonationRequests({ superBlock, block }))
+            : of(x)
+        ),
+        tap(res => {
+          if (res.type !== submitActionTypes.updateFailed) {
+            navigate(pathToNavigateTo);
+          } else {
+            createFlashMessage(standardErrorMessage);
+          }
+        }),
+        concat(of(closeModal('completion')))
+      );
+``` 
+
+## Submit fix
+Link to Pull Request: [fix(client): prevent navigating on failed submissions](https://github.com/freeCodeCamp/freeCodeCamp/pull/46734)
+
 
 # Issue #3
 
-### Description
+## Description
+
+## Requirements
+
+## Source code files
+
+## Source code fix
+
+## Submit fix
 [fix(client): Prevent saving invalid portfolio item](https://github.com/freeCodeCamp/freeCodeCamp/pull/50110)
