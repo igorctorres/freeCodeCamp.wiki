@@ -42,7 +42,10 @@ Link to Pull Request: [chore(cypress): TS Migration: projects.ts, show-cert-from
 
 ## Description
 
-When users finish learning a module they are always redirected to the next challenge, even if the API returns an error.
+When users finish learning a module, by clinking on "Submit and go to the next challenge" button, users are always redirected to the next challenge, even if the API returns an error.
+
+<img width="623" alt="Screenshot 2023-05-05 at 15 26 51" src="https://user-images.githubusercontent.com/8506910/236486813-d6fb2aed-7604-4e6d-884e-2f97018c4254.png">
+
 
 ## Requirements
 
@@ -55,6 +58,10 @@ Main file: `client/src/templates/Challenges/redux/completion-epic.js`
 Related files:
 - `client/src/components/Flash/redux`
 - `client/src/utils/standard-error-message`
+
+## Design of the fix
+
+![image](https://user-images.githubusercontent.com/8506910/236489431-c68b46e2-6741-47fd-81e6-5876fee7d6b4.png)
 
 ## Source code fix
 Change: https://github.com/freeCodeCamp/freeCodeCamp/pull/49991/files
@@ -81,7 +88,7 @@ The fix uses `createFlashMessage` to display the alert.
 ``` 
 
 ## Submit fix
-Link to Pull Request: [fix(client): prevent navigating on failed submissions](https://github.com/freeCodeCamp/freeCodeCamp/pull/46734)
+Link to Pull Request: [fix(client): prevent navigating on failed submissions](https://github.com/freeCodeCamp/freeCodeCamp/pull/49991)
 
 
 # Issue #3
@@ -90,11 +97,16 @@ Link to Pull Request: [fix(client): prevent navigating on failed submissions](ht
 ## Description
 The portfolio of a user can have multiple items. When user adds a new empty item and saves another existing item, the new empty item is also saved, bypassing any validation.
 
+<img width="408" alt="Screenshot 2023-05-05 at 15 11 58" src="https://user-images.githubusercontent.com/8506910/236489968-074c7155-04e3-4246-9eb0-bdedc81c3474.png">
+
 ## Requirements
 Don't save new items when an existing one is saved.
 
 ## Source code files
 Main file: `client/src/components/settings/portfolio.tsx`
+
+## Design of the fix
+Remove the new added portfolio item before saving the entire portfolio.
 
 ## Source code fix
 
